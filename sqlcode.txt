@@ -1,0 +1,30 @@
+DELIMITER //
+
+CREATE PROCEDURE getEmployeeSalaries(
+    IN EMPID_1 INT,
+    IN EMPID_2 INT,
+    INOUT SALARIES VARCHAR(255)
+)
+BEGIN
+    DECLARE sal1 DOUBLE;
+    DECLARE name1 VARCHAR(100);
+    DECLARE sal2 DOUBLE;
+    DECLARE name2 VARCHAR(100);
+
+    -- Fetch data for first employee
+    SELECT salary, first_name INTO sal1, name1 
+    FROM employees WHERE employee_id = EMPID_1;
+
+    -- Fetch data for second employee
+    SELECT salary, first_name INTO sal2, name2 
+    FROM employees WHERE employee_id = EMPID_2;
+
+    -- Comparison Logic
+    IF sal1 > sal2 THEN
+        SET SALARIES = CONCAT('Employee ', EMPID_1, ' (', name1, ') has a higher salary than Employee ', EMPID_2, ' (', name2, ')');
+    ELSEIF sal2 > sal1 THEN
+        SET SALARIES = CONCAT('Employee ', EMPID_2, ' (', name2, ') has a higher salary than Employee ', EMPID_1, ' (', name1, ')');
+    ELSE
+        SET SALARIES = 'Both employees have equal salaries';
+    END IF;
+END //

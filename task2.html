@@ -1,0 +1,147 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MySQL Stored Procedure Report</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f4f7f6;
+        }
+        .container {
+            background-color: #fff;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #2c3e50;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+            text-align: center;
+        }
+        h2 {
+            color: #2980b9;
+            margin-top: 30px;
+            border-left: 5px solid #3498db;
+            padding-left: 15px;
+        }
+        .requirement-box {
+            background: #e8f4fd;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+        pre {
+            background-color: #2d3436;
+            color: #dfe6e9;
+            padding: 20px;
+            border-radius: 5px;
+            overflow-x: auto;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 14px;
+        }
+        .screenshot-placeholder {
+            border: 2px dashed #bdc3c7;
+            background-color: #fafafa;
+            text-align: center;
+            padding: 40px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        .screenshot-placeholder img {
+            max-width: 100%;
+            height: auto;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        }
+        .label {
+            font-weight: bold;
+            display: block;
+            margin-bottom: 10px;
+            color: #7f8c8d;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>MySQL Assignment: Salary Comparison</h1>
+
+    <div class="requirement-box">
+        <strong>Task:</strong> Create a stored procedure to compare salaries of two employees and return a formatted string result.
+    </div>
+
+    <h2>1. SQL Code: Stored Procedure Creation</h2>
+    <p>The following code defines the <code>getEmployeeSalaries</code> procedure using conditional logic and <code>CONCAT</code>.</p>
+    <pre>
+DELIMITER //
+
+CREATE PROCEDURE getEmployeeSalaries(
+    IN EMPID_1 INT,
+    IN EMPID_2 INT,
+    INOUT SALARIES VARCHAR(255)
+)
+BEGIN
+    DECLARE sal1 DOUBLE;
+    DECLARE name1 VARCHAR(100);
+    DECLARE sal2 DOUBLE;
+    DECLARE name2 VARCHAR(100);
+
+    -- Fetch data for first employee
+    SELECT salary, first_name INTO sal1, name1 
+    FROM employees WHERE employee_id = EMPID_1;
+
+    -- Fetch data for second employee
+    SELECT salary, first_name INTO sal2, name2 
+    FROM employees WHERE employee_id = EMPID_2;
+
+    -- Comparison Logic
+    IF sal1 > sal2 THEN
+        SET SALARIES = CONCAT('Employee ', EMPID_1, ' (', name1, ') has a higher salary than Employee ', EMPID_2, ' (', name2, ')');
+    ELSEIF sal2 > sal1 THEN
+        SET SALARIES = CONCAT('Employee ', EMPID_2, ' (', name2, ') has a higher salary than Employee ', EMPID_1, ' (', name1, ')');
+    ELSE
+        SET SALARIES = 'Both employees have equal salaries';
+    END IF;
+END //
+
+DELIMITER ;</pre>
+
+    <h2>2. SQL Code: Procedure Execution</h2>
+    <p>Code used to initialize the variable and call the procedure.</p>
+    <pre>
+
+-- Call the procedure with sample IDs (e.g., 100 and 101)
+CALL getEmployeesSalaries(100, 101, @SALARIES);
+
+</pre>
+
+    <h2>3. Execution Result Screenshots</h2>
+    
+    <span class="label">Screenshot: Execution Output</span>
+    <div class="screenshot-placeholder">
+        <img src="task2_2.png" alt="Screenshot showing procedure created successfully">
+    </div>
+
+    <span class="label">Screenshot: Execution Output</span>
+    <div class="screenshot-placeholder">
+        <img src="task2_3.png" alt="Screenshot showing the final comparison text output">
+    </div>
+
+    <span class="label">Screenshot: Execution Output</span>
+    <div class="screenshot-placeholder">
+        <img src="task2_3.png" alt="Screenshot showing the final comparison text output">
+    </div>
+
+</div>
+
+</body>
+</html>
